@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banker's Algorithm Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="code.js"></script>
+</head>
+
+<body>
+    <main class="app-shell">
+        <section class="hero">
+            <p class="eyebrow">OS Deadlock Avoidance Simulator</p>
+            <h1>Banker's Algorithm</h1>
+            <p class="subtitle">Model resource allocation, compute need and availability, and validate safe sequences in one interactive workspace.</p>
+        </section>
+
+        <div id="wrapper">
+            <div id="inputs" class="panel">
+                <p class="section-title">Configuration</p>
+                <p>Enter number of processes : <input type="text" id="numProcess"></p>
+                <p>Enter types of resources : <input type="text" id="numResource"></p>
+            </div>
+
+            <div id="buttons" class="panel">
+                <p class="section-title">Actions</p>
+                <div class="btn-row">
+                    <input type="button" id="createTables" value="Create All Tables" onclick="createTables()">
+                </div>
+                <div class="btn-row">
+                    <input type="button" id="findNeed" value="Find Need" onclick="findNeed()" disabled>
+                    <input type="button" id="findAvailable" value="Find Available" onclick="findAvailable()" disabled>
+                </div>
+                <div class="btn-row">
+                    <input type="button" id="safeSequence" value="Find Safe Sequence" onclick="generateSafeSeq()" disabled>
+                </div>
+                <div class="btn-row">
+                    <input type="button" id="resourceRequest" value="Make a Resource Request" onclick="resourceRequest()" disabled>
+                    <input type="button" id="checkSafety" value="Check Safe State" onclick="checkSafeState()" disabled>
+                </div>
+                <div class="btn-row">
+                    <input type="button" id="reset" value="Reset" onclick="reset()">
+                </div>
+            </div>
+        </div>
+
+        <section class="output">
+            <div id="allTables"></div>
+        </section>
+
+        <section id="resourceRequestPart" class="request">
+            <hr>
+            <p id="title">Resource Request</p>
+            <p>Enter process number that wants to make request :
+                <input type="text" id="requestProcess"></p>
+            <div id="makeResourceRequest"></div>
+        </section>
+    </main>
+</body>
+
+</html>
